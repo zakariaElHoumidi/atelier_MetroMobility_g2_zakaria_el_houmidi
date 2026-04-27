@@ -1,0 +1,179 @@
+{% extends 'base/base.html' %}
+{% block title %}My Cart - MetroMobility{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <!-- HEADER -->
+    <h1 class="mb-4">
+        <i class="fa-solid fa-cart-shopping me-2"></i>
+        Your Cart {% if user.is_authenticated %}— {{ user.username }}{% endif %}
+    </h1>
+
+    <div class="row g-5">
+
+        <!-- CART ITEMS -->
+        <div class="col-lg-8">
+
+            {% if not cart.items.all %}
+            <div class="alert alert-info text-center p-4">
+                <h5>Your cart is empty</h5>
+                <a href="{% url 'products_list' %}" class="btn btn-primary mt-3">
+                    Browse Our Products
+                </a>
+            </div>
+            {% else %}
+
+            {% for item in cart.items.all %}
+            <div class="cart-item mb-4 p-3">
+
+                <div class="row align-items-center">
+
+                    <!-- IMAGE -->
+                    <div class="col-md-2">
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" class="img-fluid rounded cart-img">
+                        {% else %}
+                            <img src="https://via.placeholder.com/100x100/1a1a1a/e53e3e?text=MV" class="img-fluid rounded cart-img">
+                        {% endif %}
+                    </div>
+
+                    <!-- NAME -->
+                    <div class="col-md-3">
+                        <a href="{% url 'product_detail' item.product.id %}" class="cart-title">
+                            {{ item.product.name }}
+                        </a>
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="col-md-2">
+                        <span class="cart-price">{{ item.product.price }} MAD</span>
+                    </div>
+
+                    <!-- QUANTITY -->
+                    <div class="col-md-3">
+                        <form method="post" action="{% url 'cartItem_update' item.id %}">
+                            {% csrf_token %}
+                            <div class="d-flex gap-2">
+                                <input type="number"
+                                       name="quantity"
+                                       value="{{ item.quantity }}"
+                                       min="1"
+                                       max="{{ item.product.stock }}"
+                                       class="form-control qty-input">
+
+                                <button type="submit" class="btn btn-sm btn-outline-light">
+                                    <i class="fa-solid fa-rotate"></i>
+                                </button>
+                            </div>
+
+                            {% if item.quantity > item.product.stock %}
+                                <small class="text-danger">Stock limit reached</small>
+                            {% endif %}
+                        </form>
+                    </div>
+
+                    <!-- DELETE -->
+                    <div class="col-md-2 text-end">
+                        <a href="{% url 'cartItem_delete' item.pk %}" class="btn btn-outline-danger btn-sm">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+
+            {% endif %}
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="col-lg-4">
+
+            <div class="summary-card p-4">
+
+                <h4 class="mb-3">Order Summary</h4>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Total</span>
+                    <strong class="summary-price">{{ cart.total }} MAD</strong>
+                </div>
+
+                <hr style="border-color:#333;">
+
+                <a href="{% url 'order_create' %}" class="btn btn-primary w-100 mt-3">
+                    <i class="fa-solid fa-lock me-1"></i> Proceed to Checkout
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- EXTRA STYLE -->
+<style>
+
+/* CART ITEM */
+.cart-item {
+    background: linear-gradient(145deg, #1a1a1a, #121212);
+    border-radius: 12px;
+    border: 1px solid #2a2a2a;
+    transition: 0.3s;
+}
+
+.cart-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(229,62,62,0.25);
+}
+
+/* IMAGE */
+.cart-img {
+    height: 80px;
+    object-fit: cover;
+}
+
+/* TITLE */
+.cart-title {
+    color: #f56565;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cart-title:hover {
+    color: #ff4d4d;
+}
+
+/* PRICE */
+.cart-price {
+    font-weight: 600;
+}
+
+/* INPUT */
+.qty-input {
+    background-color: #0e0e0e;
+    border: 1px solid #333;
+    color: #fff;
+}
+
+/* SUMMARY */
+.summary-card {
+    background: linear-gradient(145deg, #1a1a1a, #121212);
+    border-radius: 14px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.summary-price {
+    color: #ff4d4d;
+    font-size: 1.3rem;
+}
+
+/* BUTTON HOVER */
+.btn-primary:hover {
+    transform: scale(1.03);
+}
+
+</style>
+
+{% endblock %}

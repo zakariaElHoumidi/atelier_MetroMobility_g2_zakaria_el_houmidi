@@ -1,0 +1,147 @@
+{% extends 'base/base.html' %}
+{% block title %}{{ product.name }} - MetroMobility{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <!-- BACK BUTTON -->
+    <a href="{% url 'products_list' %}" class="btn btn-dark mb-4">
+        <i class="fa-solid fa-arrow-left me-1"></i> Back to Shop
+    </a>
+
+    <div class="row g-5 align-items-start">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="col-lg-6">
+            <div class="product-image-wrapper">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid rounded product-image">
+                {% else %}
+                    <img src="https://via.placeholder.com/600x450/1a1a1a/e53e3e?text=MetroMobility" class="img-fluid rounded product-image">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- PRODUCT INFO -->
+        <div class="col-lg-6">
+
+            {% if product.category %}
+                <span class="badge-category mb-3 d-inline-block">
+                    {{ product.category.name }}
+                </span>
+            {% endif %}
+
+            <h2 class="mb-3">{{ product.name }}</h2>
+
+            <p class="text-secondary mb-4" style="line-height:1.6;">
+                {{ product.description }}
+            </p>
+
+            <!-- PURCHASE CARD -->
+            <div class="purchase-card p-4">
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Price</span>
+                    <strong class="product-price">{{ product.price }} MAD</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Status</span>
+                    <strong class="{% if product.stock > 0 %}text-success{% else %}text-danger{% endif %}">
+                        {{ product.stock|yesno:"In Stock,Out of Stock" }}
+                    </strong>
+                </div>
+
+                <form method="post" action="{% url 'add_cart' product.id %}">
+                    {% csrf_token %}
+
+                    <!-- QUANTITY -->
+                    <div class="mb-3">
+                        <label class="mb-1">Quantity</label>
+                        <input type="number"
+                               name="quantity"
+                               min="1"
+                               max="{{ product.stock }}"
+                               value="1"
+                               class="form-control qty-input">
+                    </div>
+
+                    {% if request.GET.error %}
+                    <div class="alert alert-danger">
+                        {{ request.GET.error }}
+                    </div>
+                    {% endif %}
+
+                    <!-- ADD TO CART -->
+                    <button type="submit"
+                            class="btn btn-primary w-100"
+                            {% if product.stock <= 0 %}disabled{% endif %}>
+                        <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- EXTRA STYLING -->
+<style>
+
+/* IMAGE */
+.product-image-wrapper {
+    background: #111;
+    padding: 15px;
+    border-radius: 14px;
+}
+
+.product-image {
+    width: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.product-image:hover {
+    transform: scale(1.03);
+}
+
+/* PURCHASE CARD */
+.purchase-card {
+    background: linear-gradient(145deg, #1a1a1a, #121212);
+    border-radius: 14px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* PRICE */
+.product-price {
+    color: #ff4d4d;
+    font-size: 1.3rem;
+}
+
+/* INPUT */
+.qty-input {
+    background-color: #0e0e0e;
+    border: 1px solid #333;
+    color: #fff;
+}
+
+.qty-input:focus {
+    border-color: #e53e3e;
+    box-shadow: none;
+}
+
+/* BUTTON HOVER */
+.btn-primary:hover {
+    transform: scale(1.03);
+}
+
+/* DESCRIPTION */
+.text-secondary {
+    color: #a0aec0 !important;
+}
+
+</style>
+
+{% endblock %}

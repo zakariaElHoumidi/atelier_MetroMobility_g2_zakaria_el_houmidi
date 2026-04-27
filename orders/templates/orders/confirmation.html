@@ -1,0 +1,12 @@
+{% extends 'base/base.html' %}
+{% block title %}Order Confirmed - MetroMobility{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+    <i class="fa-solid fa-circle-check fa-4x mb-3" style="color:#e53e3e;"></i>
+    <h2>Order Confirmed, {{ order.user.username }}!</h2>
+    <p style="color:#a0aec0;">Order #{{ order.id }} — placed on {{ order.created_at|date:"d/m/Y H:i" }}</p>
+    <p>Total: <strong style="color:#fc8181;">{{ order.total }} MAD</strong></p>
+    <p>Shipping to: {{ order.shipping_address }}</p>
+    <a href="{% url 'home' %}" class="btn btn-primary mt-2 px-5">Back to Home</a>
+</div>
+{% endblock %}

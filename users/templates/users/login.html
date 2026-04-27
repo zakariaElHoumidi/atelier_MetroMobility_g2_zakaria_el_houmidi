@@ -1,0 +1,127 @@
+{% extends 'base/base.html' %}
+{% block title %}Login - MetroMobility{% endblock %}
+
+{% block content %}
+<div class="container my-5 d-flex justify-content-center">
+
+    <div class="auth-card p-4">
+
+        <!-- TITLE -->
+        <div class="text-center mb-4">
+            <i class="fa-solid fa-key mb-2" style="font-size: 2rem; color:#ff4d4d;"></i>
+            <h3>Welcome Back</h3>
+            <p class="text-secondary">Sign in to your account</p>
+        </div>
+
+        <!-- FORM -->
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- USERNAME -->
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text"
+                       name="username"
+                       class="form-control custom-input"
+                       placeholder="Enter your username"
+                       required>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password"
+                       name="password"
+                       class="form-control custom-input"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            <!-- ERRORS -->
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                Invalid username or password
+            </div>
+            {% endif %}
+
+            <!-- BUTTON -->
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fa-solid fa-right-to-bracket me-1"></i> Sign In
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+        <div class="text-center mt-4">
+            <small class="text-secondary">
+                Don’t have an account?
+                <a href="{% url 'signup' %}" class="auth-link">Create one</a>
+            </small>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EXTRA STYLE -->
+<style>
+
+/* CARD */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(145deg, #1a1a1a, #121212);
+    border-radius: 14px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* INPUT */
+.custom-input {
+    background-color: #0e0e0e;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.custom-input:focus {
+    border-color: #e53e3e;
+    box-shadow: none;
+}
+
+/* TEXT */
+.text-secondary {
+    color: #a0aec0 !important;
+}
+
+/* LINK */
+.auth-link {
+    color: #ff4d4d;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+/* BUTTON */
+.btn-primary:hover {
+    transform: scale(1.03);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+{% endblock %}

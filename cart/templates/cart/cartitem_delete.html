@@ -1,0 +1,95 @@
+{% extends 'base/base.html' %}
+{% block title %}Remove Item - MetroMobility{% endblock %}
+
+{% block content %}
+<div class="container my-5 d-flex justify-content-center">
+
+    <div class="confirm-card p-4 text-center">
+
+        <!-- ICON -->
+        <div class="mb-3">
+            <i class="fa-solid fa-trash text-danger" style="font-size: 2.5rem;"></i>
+        </div>
+
+        <!-- TITLE -->
+        <h3 class="mb-3">Remove Item</h3>
+
+        <!-- MESSAGE -->
+        <p class="text-secondary mb-4">
+            Are you sure you want to remove
+            <br>
+            <strong class="product-name">{{ cartitem.product.name }}</strong>
+            from your cart?
+        </p>
+
+        <!-- ACTIONS -->
+        <form method="post" class="d-flex justify-content-center gap-3">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger px-4">
+                <i class="fa-solid fa-trash me-1"></i> Yes, Remove
+            </button>
+
+            <a href="{% url 'cart_detail' %}" class="btn btn-outline-light px-4">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+
+</div>
+
+<!-- EXTRA STYLE -->
+<style>
+
+/* CARD */
+.confirm-card {
+    max-width: 420px;
+    width: 100%;
+    background: linear-gradient(145deg, #1a1a1a, #121212);
+    border-radius: 14px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* PRODUCT NAME */
+.product-name {
+    color: #ff4d4d;
+    font-weight: 600;
+}
+
+/* TEXT */
+.text-secondary {
+    color: #a0aec0 !important;
+}
+
+/* BUTTONS */
+.btn-danger {
+    background: linear-gradient(45deg, #e53e3e, #ff6b6b);
+    border: none;
+}
+
+.btn-danger:hover {
+    transform: scale(1.05);
+}
+
+.btn-outline-light:hover {
+    background-color: #2a2a2a;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+{% endblock %}

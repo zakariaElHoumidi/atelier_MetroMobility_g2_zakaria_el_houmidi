@@ -1,0 +1,11 @@
+{% extends 'base/base.html' %}
+{% block title %}Home - MetroMobility{% endblock %}
+{% block content %}
+<div class="container my-5 text-center">
+    <h1 class="display-3 fw-bold" style="color:#e53e3e; letter-spacing:2px;">Metro Mobility</h1>
+    <p class="lead mt-3" style="color:#a0aec0; font-size:1.2rem;">Premium parts, gear & accessories for cars and motorcycles.</p>
+    <a href="{% url 'products_list' %}" class="btn btn-primary btn-lg mt-4 px-5">
+        <i class="fa-solid fa-car me-2"></i>Browse Our Products
+    </a>
+</div>
+{% endblock %}

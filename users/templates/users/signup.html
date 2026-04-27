@@ -1,0 +1,122 @@
+{% extends 'base/base.html' %}
+{% block title %}Sign Up - MetroMobility{% endblock %}
+
+{% block content %}
+<div class="container my-5 d-flex justify-content-center">
+
+    <div class="auth-card p-4">
+
+        <!-- TITLE -->
+        <div class="text-center mb-4">
+            <i class="fa-solid fa-user-plus mb-2" style="font-size: 2rem; color:#ff4d4d;"></i>
+            <h3>Create Account</h3>
+            <p class="text-secondary">Join MetroMobility today</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- NAME ROW -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" class="form-control custom-input" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" class="form-control custom-input" required>
+                </div>
+            </div>
+
+            <!-- USERNAME -->
+            <div class="mb-3">
+                <label>Username</label>
+                <input type="text" name="username" class="form-control custom-input" required>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control custom-input" required>
+            </div>
+
+            <!-- PHONE -->
+            <div class="mb-3">
+                <label>Phone</label>
+                <input type="text" name="phone" class="form-control custom-input" placeholder="+212..." required>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="mb-3">
+                <label>Address</label>
+                <textarea name="address" rows="2" class="form-control custom-input" required></textarea>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" name="password1" class="form-control custom-input" required>
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+            <div class="mb-3">
+                <label>Confirm Password</label>
+                <input type="password" name="password2" class="form-control custom-input" required>
+            </div>
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                Please fix the errors below.
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="fa-solid fa-user-check me-1"></i> Register
+            </button>
+
+        </form>
+
+        <div class="text-center mt-4">
+            <small class="text-secondary">
+                Already have an account?
+                <a href="{% url 'login' %}" class="auth-link">Sign in</a>
+            </small>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    background: linear-gradient(145deg, #1a1a1a, #121212);
+    border-radius: 14px;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.custom-input {
+    background-color: #0e0e0e;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.custom-input:focus {
+    border-color: #e53e3e;
+    box-shadow: none;
+}
+
+.auth-link {
+    color: #ff4d4d;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+</style>
+
+{% endblock %}
